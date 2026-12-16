@@ -34,10 +34,18 @@ const createIncompleteTodo = (todo) => {
     completeButton.nextElementSibling.remove()
     completeButton.remove()
 
+    
     //戻すボタンを生成し、適切な場所に配置
     const backButton = document.createElement("button")
     backButton.innerText = "戻す"
     moveTarget.firstElementChild.appendChild(backButton)
+    backButton.addEventListener("click", (todo) => {
+      //TODOの内容を取得し、未完了リストに追加
+      const todoText = backButton.previousElementSibling.innerText
+      createIncompleteTodo(todoText)
+      //押された戻すボタンの親にあるliタグを削除
+      backButton.closest("li").remove()
+    })
 
     //完了タスクに移動
     document.getElementById("complete-list").appendChild(moveTarget)
