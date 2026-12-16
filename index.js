@@ -3,6 +3,13 @@ const onClickAdd = () => {
   const inputText = document.getElementById("add-text").value 
   document.getElementById("add-text").value = ""
 
+  //未完了リストに追加
+  createIncompleteTodo(inputText)
+}
+
+
+//渡された引数をもとにTODOを作成する関数
+const createIncompleteTodo = (todo) => {
   //li生成
   const li = document.createElement("li")
 
@@ -13,7 +20,7 @@ const onClickAdd = () => {
   const p = document.createElement("p")
   div.className = "list-row"
   p.className = "todo-item"
-  p.innerText = inputText
+  p.innerText = todo
 
   //button生成
   const completeButton = document.createElement("button")
